@@ -19,12 +19,13 @@ from pathlib import Path
 dry = sys.argv[1] == "1"
 names = {
     "芙宁娜·水光", "芙宁娜·夜汐", "安娜丝塔夏·霜昼", "安娜丝塔夏·霜冕",
+    "爱弥斯·星辉", "爱弥斯·夜航",
     "芙宁娜·水光-搜狗Mac皮肤", "安娜丝塔夏·霜冕-搜狗Mac皮肤",
 }
 
 
 def is_ours(name: str) -> bool:
-    return name in names or name.startswith("芙宁娜·") or name.startswith("安娜丝塔夏·")
+    return name in names or name.startswith("芙宁娜·") or name.startswith("安娜丝塔夏·") or name.startswith("爱弥斯·")
 
 
 base = Path.home() / "Library/Application Support/Sogou/InputMethod/SogouPY.users"
@@ -85,7 +86,7 @@ for user_dir in sorted(base.iterdir()) if base.exists() else []:
             data = None
         if isinstance(data, dict):
             kp = str(data.get("keySkinPath", ""))
-            if any(n in kp for n in names) or "芙宁娜·" in kp or "安娜丝塔夏·" in kp:
+            if any(n in kp for n in names) or "芙宁娜·" in kp or "安娜丝塔夏·" in kp or "爱弥斯·" in kp:
                 print(("DRY-RUN: " if dry else "") + "重置当前皮肤指向（回退到默认皮肤）")
                 changed_any = True
                 if not dry:

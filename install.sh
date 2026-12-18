@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # 一键导入「搜狗输入法 for Mac」皮肤（.mssf）。
 # 用法：
-#   bash install.sh                 # 导入全部 4 套（最后一套「安娜丝塔夏·霜冕」会成为当前皮肤）
-#   bash install.sh 芙宁娜·夜汐      # 只导入指定皮肤（可传多个名称）
+#   bash install.sh                 # 导入全部 6 套（最后一套「爱弥斯·夜航」会成为当前皮肤）
+#   bash install.sh 爱弥斯·夜航      # 只导入指定皮肤（可传多个名称）
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
@@ -14,7 +14,7 @@ if [ ! -d "$APP" ] || [ ! -d "$PREF" ]; then
   exit 1
 fi
 
-DEFAULT_ORDER=("芙宁娜·水光" "芙宁娜·夜汐" "安娜丝塔夏·霜昼" "安娜丝塔夏·霜冕")
+DEFAULT_ORDER=("芙宁娜·水光" "芙宁娜·夜汐" "安娜丝塔夏·霜昼" "安娜丝塔夏·霜冕" "爱弥斯·星辉" "爱弥斯·夜航")
 files=()
 
 if [ "$#" -gt 0 ]; then
